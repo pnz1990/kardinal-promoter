@@ -20,14 +20,14 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     go build -buildvcs=false -ldflags="-s -w" -o /out/kardinal-render ./cmd/kardinal-render
 
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS runtime-files
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS runtime-files
 
 RUN apk add --no-cache ca-certificates && \
     adduser -D -u 65532 nonroot
 
 # kustomize and Helm run in process (sigs.k8s.io/kustomize/api,
 # helm.sh/helm/v4) and git through go-git: no binaries, no shell needed.
-FROM alpine:3.24
+FROM alpine:3.25
 
 COPY --from=runtime-files /etc/ssl/certs/ /etc/ssl/certs/
 COPY --from=runtime-files /etc/passwd /etc/group /etc/
