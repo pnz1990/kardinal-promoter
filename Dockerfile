@@ -56,7 +56,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
       ./cmd/kardinal-controller
 
 # ── Stage 3: runtime files (CA certificates, nonroot user) ───────────────────
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS runtime-files
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS runtime-files
 
 RUN apk add --no-cache ca-certificates && \
     adduser -D -u 65532 nonroot
@@ -65,7 +65,7 @@ RUN apk add --no-cache ca-certificates && \
 # The controller runs git through go-git: it needs no binaries besides its
 # own. layout: branch renders run in the kardinal-render image
 # (render.Dockerfile), never in the controller.
-FROM alpine:3.24
+FROM alpine:3.25
 
 COPY --from=runtime-files /etc/ssl/certs/ /etc/ssl/certs/
 COPY --from=runtime-files /etc/passwd /etc/group /etc/
